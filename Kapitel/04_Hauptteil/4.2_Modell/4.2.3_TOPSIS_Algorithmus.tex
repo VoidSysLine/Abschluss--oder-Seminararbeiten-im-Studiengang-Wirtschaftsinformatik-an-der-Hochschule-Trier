@@ -1,0 +1,127 @@
+\subsection{Berechnung: Der TOPSIS-Algorithmus}
+\label{sec:topsis-algorithmus}
+
+Aus den drei Datenquellen berechnet der TOPSIS-Algorithmus für
+jede Bereitstellungsform einen Score zwischen 0 und~1. Die
+Berechnung läuft in sechs
+Schritten.\footnote{Vgl.~\cite{Madanchian_a_2023}.}
+
+\paragraph{Schritt 1: Aufstellung der Entscheidungsmatrix.}
+
+Sei $m$ die Anzahl der Alternativen und $n$ die Anzahl der
+Kriterien. Hier gilt $m = 3$ (On-Premises, Cloud, Hybrid) und
+$n = 15$ (vgl.~Tabelle~\ref{tab:kriterien}).
+
+Die Entscheidungsmatrix $X$ entspricht der Modellbewertungsmatrix
+aus Tabelle~\ref{tab:modellbewertung}. Sie enthält für jede
+Alternative $i$ und jedes Kriterium $j$ den Wert $x_{ij} = b_{ij}$,
+wobei $b_{ij}$ die Standardbewertung der Bereitstellungsform für
+das jeweilige Kriterium darstellt:
+
+\begin{equation}
+X = \begin{pmatrix}
+b_{11} & b_{12} & \cdots & b_{1n} \\
+b_{21} & b_{22} & \cdots & b_{2n} \\
+b_{31} & b_{32} & \cdots & b_{3n}
+\end{pmatrix}
+\end{equation}
+
+Die beiden Nutzereingaben -- die Dimensionsgewichtung $W_d$ und
+die Kriterien-Wichtigkeiten $a_j$ -- fließen nicht in die
+Entscheidungsmatrix ein, sondern werden in Schritt~3 zu den
+Kriteriengewichten $w_j$ kombiniert.
+
+\paragraph{Schritt 2: Normalisierung.}
+
+Die Werte müssen normalisiert werden, damit kein Kriterium allein
+wegen höherer Rohwerte überproportional in die Gesamtbewertung
+eingeht. Verwendet wird die Vektornormalisierung: Jeder Wert wird
+durch die Länge des zugehörigen Spaltenvektors geteilt.
+
+\begin{equation}
+r_{ij} = \frac{x_{ij}}{\sqrt{\displaystyle\sum_{i=1}^{m}
+x_{ij}^{\,2}}}
+\end{equation}
+
+Nach diesem Schritt liegen alle Werte in einem vergleichbaren
+Wertebereich.
+
+\paragraph{Schritt 3: Gewichtung.}
+
+Die normalisierten Werte werden mit den Kriteriengewichten
+multipliziert. Das Gewicht $w_j$ eines Kriteriums wird aus den
+beiden Nutzereingaben abgeleitet: der Dimensionsgewichtung $W_d$
+und der Kriterien-Wichtigkeit $a_j$. Innerhalb einer Dimension
+werden die Wichtigkeiten zu relativen Anteilen normiert und mit
+dem Dimensionsgewicht multipliziert:
+
+\begin{equation}
+w_j = W_d \cdot \frac{a_j}{\displaystyle\sum_{k \in d} a_k}
+\end{equation}
+
+Dabei ist $W_d$ das Gewicht der Dimension $d$, zu der Kriterium
+$j$ gehört, und $a_j$ die vom Nutzer vergebene Wichtigkeit für
+dieses Kriterium. Die Summe im Nenner läuft über alle Kriterien
+$k$ derselben Dimension $d$. Per Konstruktion gilt:
+
+\begin{equation}
+\sum_{j=1}^{n} w_j = \sum_{d} W_d = 1
+\end{equation}
+
+Diese Konstruktion erfüllt die in der Literatur geforderte
+Normierung der Kriteriengewichte.\footnote{Vgl.~\cite{Madanchian_a_2023},
+Gleichung~(1).}
+
+Die gewichtete normalisierte Matrix berechnet sich als:
+
+\begin{equation}
+v_{ij} = w_j \cdot r_{ij}
+\end{equation}
+
+\paragraph{Schritt 4: Ideal- und Anti-Ideallösung.}
+
+Nun werden zwei fiktive Referenzpunkte bestimmt. Die
+Ideallösung~$A^{*}$ wäre ein Bereitstellungsmodell, das bei jedem
+Kriterium den besten Wert aller drei Alternativen erreicht. Die
+Anti-Ideallösung~$A^{-}$ enthält entsprechend den schlechtesten
+Wert je Kriterium:
+
+\begin{align}
+A^{*} &= \{v_1^{*}, v_2^{*}, \ldots, v_n^{*}\}
+\quad \text{mit} \quad v_j^{*} = \max_i(v_{ij}) \\[6pt]
+A^{-} &= \{v_1^{-}, v_2^{-}, \ldots, v_n^{-}\}
+\quad \text{mit} \quad v_j^{-} = \min_i(v_{ij})
+\end{align}
+
+Beide Lösungen sind konstruiert und existieren nicht real. Sie
+dienen ausschließlich als Vergleichsmaßstab.
+
+\paragraph{Schritt 5: Abstandsberechnung.}
+
+Für jede Alternative wird berechnet, wie weit sie von der
+Ideallösung und wie weit sie von der Anti-Ideallösung entfernt ist.
+Verwendet wird der euklidische Abstand -- die geometrische Distanz
+im Raum aller 15~Kriterien:
+
+\begin{align}
+D_i^{*} &= \sqrt{\sum_{j=1}^{n}(v_{ij} - v_j^{*})^{2}}
+\\[6pt]
+D_i^{-} &= \sqrt{\sum_{j=1}^{n}(v_{ij} - v_j^{-})^{2}}
+\end{align}
+
+Ein kleiner Wert von~$D_i^{*}$ bedeutet Nähe zur Bestlösung, ein
+großer Wert von~$D_i^{-}$ Distanz zur Schlechtlösung -- beides ist
+wünschenswert.
+
+\paragraph{Schritt 6: Relative Nähe und Ergebnis.}
+
+Im letzten Schritt werden beide Abstände zu einem Gesamtscore
+zusammengeführt. Die relative Nähe~$C_i^{*}$ berechnet sich als:
+
+\begin{equation}
+C_i^{*} = \frac{D_i^{-}}{D_i^{*} + D_i^{-}}
+\end{equation}
+
+Der Wert liegt zwischen 0 und~1. Je näher an~1, desto besser
+schneidet die Alternative ab. Die Alternative mit dem höchsten
+$C_i^{*}$ wird als Empfehlung ausgegeben.

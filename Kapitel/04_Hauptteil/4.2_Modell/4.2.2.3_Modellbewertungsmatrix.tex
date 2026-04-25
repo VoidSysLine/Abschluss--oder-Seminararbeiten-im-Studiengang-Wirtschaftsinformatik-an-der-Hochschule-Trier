@@ -1,0 +1,88 @@
+\subsubsection{Modellbewertungsmatrix}
+\label{sec:modellbewertung-dq}
+
+Die dritte Datenquelle wird nicht vom Nutzer eingegeben, sondern
+ist im Modell als Standardkonfiguration hinterlegt. Die
+Modellbewertungsmatrix legt für jedes Kriterium fest, wie gut die
+drei Bereitstellungsformen On-Premises, Cloud und Hybrid
+typischerweise abschneiden. Die Bewertung erfolgt auf derselben
+Skala von 1~(sehr schlecht) bis 5~(sehr gut) und leitet sich aus
+den strukturellen Eigenschaften der Bereitstellungsformen ab, wie
+sie in Kapitel~\ref{chap:grundlagen} beschrieben sind.
+
+Die Werte sind begründete Standardannahmen und spiegeln das
+typische Abschneiden der Bereitstellungsformen wider. Sie erheben
+keinen Anspruch auf universelle Gültigkeit, da einzelne
+Organisationen in konkreten Anwendungsfällen zu abweichenden
+Bewertungen kommen können. Für die Aussagekraft des Modells ist
+daher nicht die absolute Richtigkeit der Einzelwerte entscheidend,
+sondern die Robustheit der Empfehlung gegenüber Variationen der
+Matrix. Diese Robustheit wird in der Sensitivitätsanalyse in
+Abschnitt~\ref{sec:sensitivitaetsanalyse} überprüft.
+
+Tabelle~\ref{tab:modellbewertung} zeigt die vollständige Matrix.
+Die Werte werden im Anschluss für jede Dimension kurz begründet.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Modellbewertungsmatrix: Bewertung der drei
+Bereitstellungsformen je Kriterium (Skala 1--5).
+Dimensionskürzel: T = Technisch, W = Wirtschaftlich, O = Organisatorisch.}
+\label{tab:modellbewertung}
+\renewcommand{\arraystretch}{1.4}
+
+\begin{tabularx}{\textwidth}{l X c c c}
+\specialrule{1.5pt}{0pt}{0pt}
+\rowcolor{headerblue}
+\textbf{\color{white} Dim.} &
+\textbf{\color{white} Kriterium} &
+\textbf{\color{white} On-Prem} &
+\textbf{\color{white} Cloud} &
+\textbf{\color{white} Hybrid} \\
+\specialrule{1pt}{0pt}{0pt}
+
+\rowcolor{white} \textbf{T} & Skalierbarkeit & 2 & 5 & 4 \\
+\rowcolor{rowgray}            & Verfügbarkeit & 3 & 4 & 4 \\
+\rowcolor{white}              & Latenz & 5 & 2 & 4 \\
+\rowcolor{rowgray}            & Integrationsfähigkeit & 4 & 3 & 4 \\
+\rowcolor{white}              & Techn. Zukunftsfähigkeit & 2 & 5 & 4 \\
+\rowcolor{rowgray}            & Migrationsaufwand & 5 & 2 & 3 \\
+\midrule
+
+\rowcolor{white} \textbf{W} & Gesamtkosten (TCO) & 4 & 2 & 3 \\
+\rowcolor{rowgray}            & Kostenvorhersehbarkeit & 4 & 2 & 3 \\
+\rowcolor{white}              & Vendor-Lock-in-Risiko & 5 & 2 & 3 \\
+\rowcolor{rowgray}            & Skalierungskosten & 2 & 5 & 4 \\
+\midrule
+
+\rowcolor{white} \textbf{O} & Fachpersonal & 2 & 5 & 3 \\
+\rowcolor{rowgray}            & Veränderungsbereitschaft & 5 & 2 & 3 \\
+\rowcolor{white}              & Compliance & 5 & 2 & 4 \\
+\rowcolor{rowgray}            & Datensouveränität & 5 & 2 & 4 \\
+\rowcolor{white}              & Org.größe / IT-Reifegrad & 2 & 5 & 4 \\
+\specialrule{1.5pt}{0pt}{0pt}
+\end{tabularx}
+\end{table}
+
+In der technischen Dimension erhält Cloud Computing hohe Werte bei
+Skalierbarkeit und technologischer Zukunftsfähigkeit
+(vgl.~Abschnitt~\ref{sec:vergleich}). On-Premises schneidet bei
+Latenz am besten ab, weil die lokale Datenverarbeitung Verzögerungen
+durch Netzwerkübertragung vermeidet. Beim Migrationsaufwand erhält
+On-Premises den höchsten Wert, da bei bestehendem Eigenbetrieb kein
+Wechsel anfällt.
+
+In der wirtschaftlichen Dimension spiegelt die Bewertung das von
+Fisher beschriebene Kostenmuster wider
+(vgl.~Abschnitt~\ref{sec:vergleich}): On-Premises ist langfristig
+kostengünstiger, Cloud kurzfristig. Das Vendor-Lock-in-Risiko
+entfällt bei On-Premises vollständig.
+
+In der organisatorischen Dimension setzt On-Premises qualifiziertes
+Fachpersonal voraus (vgl.~Abschnitt~\ref{sec:onprem}), während
+Cloud-Dienste diesen Bedarf reduzieren. Bei Compliance und
+Datensouveränität schneidet On-Premises am besten ab
+(vgl.~Abschnitt~\ref{sec:vergleich}). Die hybride Bereitstellung
+liegt in den meisten Kriterien im Mittelfeld, weil sie Elemente
+beider Modelle kombiniert.

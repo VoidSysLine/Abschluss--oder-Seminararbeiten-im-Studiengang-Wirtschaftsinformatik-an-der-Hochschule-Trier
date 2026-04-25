@@ -1,0 +1,87 @@
+\section[Vergleichsdimensionen]{Vergleichsdimensionen: Zentrale literaturgestützte
+Kriterien}
+\label{sec:vergleich}
+
+Die in den vorangegangenen Abschnitten dargestellten Bereitstellungsformen
+unterscheiden sich in mehreren Dimensionen, die für eine fundierte
+Architekturentscheidung systematisch gegenübergestellt werden müssen. Im
+Folgenden werden vier zentrale Vergleichsdimensionen betrachtet, die in der
+Fachliteratur als maßgeblich für die Wahl zwischen On-Premises-, Cloud- und
+hybriden Architekturen identifiziert werden.
+
+\paragraph{Kosten und Total Cost of Ownership.}
+Die Kostenstruktur stellt eine der zentralen Vergleichsdimensionen dar.
+Während On-Premises-Architekturen einem investitionsbasierten Modell (CapEx)
+folgen, basiert Cloud Computing auf einem nutzungsabhängigen
+Betriebskostenmodell (Operational Expenditure, OpEx). Fisher zeigt anhand
+einer Fallstudie, dass Cloud-Lösungen in den ersten Jahren aufgrund
+geringerer Anfangsinvestitionen kostengünstiger sein können. Ab etwa dem
+dritten bis vierten Betriebsjahr übersteigen die kumulierten
+Subskriptionskosten der Cloud jedoch die Wartungskosten des Eigenbetriebs,
+sodass On-Premises über einen Zehnjahreszeitraum einen erheblichen
+kumulierten Kostenvorteil erzielen
+kann.\footnote{Vgl.~\cite[S.~1996\,f.]{Fisher_cloud_2018}.}
+Hybride Architekturen ermöglichen es, diesen Trade-off gezielt zu steuern, indem
+der vorhersehbare Grundbedarf lokal abgedeckt und nur variable Lastspitzen
+über Cloud-Ressourcen bezogen
+werden.\footnote{Vgl.~\cite[S.~617\,ff.]{HosseiniShirvani_a_2022}.}
+
+\paragraph{Sicherheit und Datenschutz.}
+Die Frage der Datensicherheit wird in der Literatur als einer der
+wesentlichen Hemmfaktoren für die Cloud-Adoption
+identifiziert.\footnote{Vgl.~\cite{Issaoui_exploring_2023}.} Issaoui et
+al. stellen in einer Untersuchung öffentlicher Organisationen fest, dass
+die Nutzung von Public-Cloud-Diensten mit spezifischen
+Datenschutzrisiken verbunden ist, darunter unautorisierter Zugriff,
+mangelnde Transparenz der Anbieter sowie rechtliche Unsicherheiten bei
+grenzüberschreitender Datenverarbeitung. Demgegenüber behält die
+Organisation im On-Premises-Betrieb die unmittelbare Kontrolle über
+Speicherort und Zugriffssteuerung (vgl.~Abschnitt~\ref{sec:onprem}),
+was jedoch eine ausgereifte interne Sicherheitsorganisation voraussetzt.
+
+\paragraph{Skalierbarkeit und Elastizität.}
+Cloud-Architekturen zeichnen sich durch die Fähigkeit aus, Ressourcen
+bedarfsgesteuert und in Teilen automatisiert bereitzustellen und wieder
+freizugeben. Das NIST bezeichnet diese Eigenschaft als Rapid Elasticity
+und beschreibt sie als die Möglichkeit, Kapazitäten so flexibel zu
+skalieren, dass sie aus Nutzersicht nahezu unbegrenzt
+erscheinen.\footnote{Vgl.~\cite[S.~2]{mell_nist_2011}.} On-Premises-Umgebungen
+sind in dieser Hinsicht strukturell eingeschränkt, da eine
+Kapazitätserweiterung stets mit der physischen Beschaffung und
+Installation zusätzlicher Hardware verbunden ist. Hybride Architekturen
+adressieren diesen Nachteil, indem sie bei Bedarfsspitzen auf externe
+Cloud-Ressourcen zurückgreifen, ohne die gesamte Infrastruktur dauerhaft
+vorhalten zu müssen.
+
+\paragraph{Compliance und Datensouveränität.}
+Für Organisationen in regulierten Branchen stellt die Einhaltung
+gesetzlicher Vorgaben eine eigenständige Vergleichsdimension dar. Die
+Datenschutz-Grundverordnung (DSGVO) der Europäischen Union stellt strenge
+Anforderungen an die Verarbeitung personenbezogener Daten, insbesondere
+hinsichtlich des Speicherorts, der Einwilligung Betroffener und der
+Transparenz der Datenverarbeitung. Issaoui et al. zeigen, dass die
+Nutzung von Cloud-Diensten, deren Rechenzentren außerhalb der EU
+betrieben werden, erhebliche Compliance-Risiken birgt, da die Daten der
+Rechtsordnung des jeweiligen Standortlandes unterliegen
+können.\footnote{Vgl.~\cite{Issaoui_exploring_2023}.} On-Premises-Architekturen
+ermöglichen eine vollständige Kontrolle über den
+Datenstandort und erleichtern damit die Einhaltung regulatorischer
+Anforderungen. Ein zusätzlicher Aspekt ist die Gefahr des Vendor Lock-in:
+Eine enge Bindung an einen Cloud-Anbieter kann den späteren Wechsel oder
+die Rückmigration erheblich erschweren und die strategische
+Handlungsfreiheit der Organisation
+einschränken.\footnote{Vgl.~\cite[S.~2001]{Fisher_cloud_2018}.}
+
+Die genannten Dimensionen verdeutlichen, dass keine der drei
+Bereitstellungsformen in allen Kriterien überlegen ist. Die optimale Wahl
+hängt vielmehr von den spezifischen Anforderungen, Rahmenbedingungen und
+Prioritäten der jeweiligen Organisation ab. Auffällig ist zudem, dass die
+vorgestellten Dimensionen überwiegend technischer und wirtschaftlicher
+Natur sind. Organisatorische Faktoren -- etwa die Verfügbarkeit von
+Fachpersonal, die Veränderungsbereitschaft der Organisation oder der
+IT-Reifegrad -- werden in der Literatur demgegenüber nur am Rande
+behandelt, obwohl sie die Machbarkeit einzelner Bereitstellungsformen
+maßgeblich beeinflussen. Diese Beobachtung wird in
+Abschnitt~\ref{sec:modelle} im Rahmen der Diskussion bestehender
+Entscheidungsmodelle aufgegriffen und bildet einen Ausgangspunkt für die
+Entwicklung des eigenen Kriterienkatalogs in Kapitel~\ref{chap:framework}.

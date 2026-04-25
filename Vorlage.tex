@@ -25,16 +25,25 @@
 \usepackage{array}
 %\usepackage[skip=10pt]{caption}
 \usepackage[usenames, dvipsnames]{color}
-\usepackage{xcolor}
+\usepackage[table]{xcolor}
 %\usepackage{sectsty}
 \usepackage{textcomp}
 \usepackage{booktabs}
+\usepackage{tabularx}
 \usepackage{wrapfig}
 \usepackage{titlesec}
 \usepackage{blindtext}
 \usepackage[shortcuts]{extdash}
 % \usepackage{enumerate}
 \usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, shadows}
+
+\definecolor{headerblue}{RGB}{44, 62, 80}
+\definecolor{rowgray}{RGB}{245, 245, 245}
+
+\emergencystretch=1em
+\tolerance=1000
 
 % Zitierpakete
 \usepackage[style=apa,backend=biber,style=alphabetic, maxcitenames=2]{biblatex}
@@ -55,15 +64,34 @@
         commentstyle=\color{red},              % white comments
         stringstyle=\ttfamily,                 % typewriter type for strings
         showstringspaces=false,                % no special string spaces
-        framexleftmargin=7mm, 
+        framexleftmargin=7mm,
         tabsize=3,
         showtabs=false,
-        frame=single, 
+        frame=single,
         rulesepcolor=\color{blue},
         numbers=left,
         linewidth=146mm,
         xleftmargin=8mm,
         captionpos=b
+}
+
+\lstdefinestyle{pythonstyle}{
+    language=Python,
+    basicstyle=\ttfamily\footnotesize,
+    keywordstyle=\color{blue!70!black}\bfseries,
+    commentstyle=\color{green!40!black}\itshape,
+    stringstyle=\color{orange!70!black},
+    numberstyle=\tiny\color{gray},
+    numbers=left,
+    numbersep=8pt,
+    showstringspaces=false,
+    breaklines=true,
+    frame=single,
+    framesep=6pt,
+    rulecolor=\color{black!30},
+    backgroundcolor=\color{gray!5},
+    tabsize=4,
+    captionpos=b
 }
 
 \graphicspath{ {./Abbildungen/} }
@@ -82,38 +110,39 @@
 
 %------------------ Titelseite -------------------------------------------------
 \begin{document}
-\setcounter{secnumdepth}{2}
-\title{Titel Ihrer Abschluss- oder Seminararbeit}
-\project{Bachelor-Thesis / Seminararbeit}
-% \degree{Bachelor of Science (B.Sc.)}                    % Nur bei Abschlussarbeit!
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+\title{On-Premises, Cloud oder hybride Architektur?\\[0.5em]\large Entwicklung eines anforderungsbasierten Entscheidungsmodells zur Wahl des geeigneten IT-Architekturkonzepts}
+\project{Bachelor-Thesis}
+\degree{Bachelor of Science (B.Sc.)}
 \address{im Studiengang Wirtschaftsinformatik an der\\Hochschule Trier}
 
-\author{Max Mustermann}
-\supervisorFirst{Prof. Dr. Vorname Nachname}
-\matrikelnummer{123.456}
+\author{David Schuh}
+\supervisorFirst{Prof. Dr. Jan-Peer Rudolph}
+\matrikelnummer{977102}
 \fachbereich{Wirtschaft}
 \studiengang{Wirtschaftsinformatik}
-\submitdate{DD.MM.YYYY}
+\submitdate{noch offen}
 
 \mytitlepage
 
 %------------------ Vorwort, Kurzfassung, Verzeichnisse ------------------------
 \frontmatter
-\input{Kapitel/Vorwort}                                % Vorwort (optional)
 \input{Kapitel/Kurzfassung}    						% Kurzfassung/Abstract (nur bei Abschlussarbeiten)
 \tableofcontents										% Inhaltsverzeichnis
 \listoffigures                        % Abbildungsverzeichnis
 \listoftables                           % Tabellenverzeichnis
 %------------------ Kapitel ----------------------------------------------------
 \mainmatter
-\input{Kapitel/01_Einleitung.tex}
-\input{Kapitel/02_Konzeptionelle_Grundlagen.tex}
-\input{Kapitel/03_Hauptteil.tex}
-\input{Kapitel/04_Schlussbetrachtung.tex}
+\input{Kapitel/01_Einleitung/01_Einleitung.tex}
+\input{Kapitel/02_Grundlagen/02_Grundlagen.tex}
+\input{Kapitel/03_Aufgabenstellung/03_Aufgabenstellung.tex}
+\input{Kapitel/04_Hauptteil/04_Hauptteil.tex}
+\input{Kapitel/05_Evaluation/05_Evaluation.tex}
+\input{Kapitel/06_Fazit/06_Fazit.tex}
 %------------------ Literaturverzeichnis & Index -------------------------------
 \backmatter
 \printbibliography
-\printindex												% Index (optional)
 %------------------ Anhänge ----------------------------------------------------
 \begin{appendix}
 	\include{Anhang/Glossar.tex}						% Glossar (optional)

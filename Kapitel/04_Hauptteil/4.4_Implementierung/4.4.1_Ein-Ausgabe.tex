@@ -1,0 +1,110 @@
+\subsection{Ein-/Ausgabeparameter und Entscheidungslogik}
+\label{sec:ein-ausgabe}
+
+Der Prototyp verarbeitet zwei Nutzereingaben und eine modellseitige
+Datenstruktur, passend zu den drei Datenquellen aus
+Abschnitt~\ref{sec:datenquellen}.
+
+\paragraph{Eingabeparameter.}
+Die erste Eingabegruppe ist die \textit{Dimensionsgewichtung} mit
+drei Prozentwerten für die technische, wirtschaftliche und
+organisatorische Dimension. Die Werte liegen zwischen 0\,\% und
+100\,\% und müssen in Summe 100\,\% ergeben. Die Präsentationsschicht
+validiert diese Randbedingung; bei Abweichung erscheint eine
+Rückmeldung, und die Berechnung wird nicht ausgeführt.
+
+Die zweite Eingabegruppe ist die \textit{Anforderungsbewertung}
+mit 15~ganzzahligen Werten auf der Skala 1 bis~5 für die Kriterien
+aus Tabelle~\ref{tab:kriterien}. Jedes Kriterium wird über ein
+eigenes Steuerelement erfasst, die Werte gehen als Vektor an die
+Berechnungsschicht.
+
+\paragraph{Modellseitige Datenstruktur.}
+Die Modellbewertungsmatrix ist in der Konfigurationsschicht als
+zweidimensionale Datenstruktur hinterlegt. Sie enthält für jede
+Bereitstellungsform (On-Premises, Cloud, Hybrid) die 15~Bewertungen
+je Kriterium gemäß Tabelle~\ref{tab:modellbewertung}. Durch die
+Kapselung im eigenen Modul lässt sich die Matrix unabhängig von
+der Berechnungslogik anpassen. Alternative Bewertungsannahmen
+können geprüft werden, ohne das TOPSIS-Verfahren zu berühren.
+
+\paragraph{Entscheidungslogik.}
+Die Auswertung erfolgt in der Berechnungsschicht und setzt die
+sechs TOPSIS-Schritte aus Abschnitt~\ref{sec:topsis-algorithmus}
+um. Die Funktion erhält Dimensionsgewichtung, Anforderungsbewertung
+und Modellbewertungsmatrix. Aus der Dimensionsgewichtung leitet
+sie zunächst die Kriteriengewichte~$w_j$ ab, bildet die
+Entscheidungsmatrix, normalisiert sie, wendet die Gewichtung an,
+bestimmt Ideal- und Anti-Ideallösung, berechnet die euklidischen
+Abstände und liefert die relativen Nähewerte~$C_i^{*}$ für die
+drei Alternativen.
+
+Listing~\ref{lst:topsis} zeigt die Python-Umsetzung. Die
+Code-Struktur folgt der Reihenfolge der sechs Schritte aus
+Abschnitt~\ref{sec:topsis-algorithmus}, sodass formale Beschreibung
+und Implementierung direkt nachvollziehbar sind.
+
+\vspace{0.5cm}
+
+\begin{lstlisting}[
+    style=pythonstyle,
+    caption={TOPSIS-Algorithmus in Python (Modul \texttt{topsis.py})},
+    label={lst:topsis}
+]
+import numpy as np
+
+def topsis(anforderungen, dim_gewichte, matrix, krit_pro_dim):
+    """
+    Berechnet TOPSIS-Scores fuer drei Bereitstellungsformen.
+
+    Parameter:
+        anforderungen: Array der 15 Kriterien-Wichtigkeiten (Skala 1-5)
+        dim_gewichte:  Array der 3 Dimensionsgewichte (Summe = 1)
+        matrix:        Modellbewertungsmatrix (3 x 15)
+        krit_pro_dim:  Anzahl Kriterien je Dimension, z.B. [6, 4, 5]
+    """
+    # Kriteriengewichte ableiten: w_j = W_d * a_j / sum(a_k in d)
+    gewichte = []
+    start = 0
+    for w_d, n_d in zip(dim_gewichte, krit_pro_dim):
+        anteile = anforderungen[start:start + n_d]
+        anteile = anteile / anteile.sum()
+        gewichte.extend(w_d * anteile)
+        start += n_d
+    w = np.array(gewichte)
+
+    # Schritt 1: Entscheidungsmatrix X = Modellbewertungsmatrix
+    X = matrix.copy()
+
+    # Schritt 2: Vektornormalisierung
+    R = X / np.sqrt(np.sum(X ** 2, axis=0))
+
+    # Schritt 3: Gewichtung
+    V = R * w
+
+    # Schritt 4: Ideal- und Anti-Ideallösung
+    ideal = V.max(axis=0)
+    anti_ideal = V.min(axis=0)
+
+    # Schritt 5: Euklidische Abstände
+    D_plus = np.sqrt(np.sum((V - ideal) ** 2, axis=1))
+    D_minus = np.sqrt(np.sum((V - anti_ideal) ** 2, axis=1))
+
+    # Schritt 6: Relative Nähe
+    return D_minus / (D_plus + D_minus)
+\end{lstlisting}
+
+Für die vektor- und matrixbasierte Verarbeitung kommt die
+Bibliothek NumPy zum Einsatz.\footnote{Vgl.~\cite{harris2020numpy}.}
+Dadurch lässt sich die mathematische Notation aus
+Abschnitt~\ref{sec:topsis-algorithmus} direkt in lesbaren Code
+überführen. Die sechs Schritte des Algorithmus sind im Quelltext
+als eigene Codeabschnitte markiert.
+
+\paragraph{Ausgabeparameter.}
+Die Ausgabe hat drei Bestandteile: die numerischen Scores aller
+drei Bereitstellungsformen, die Identifikation der
+bestplatzierten Alternative und die Zwischenergebnisse der
+einzelnen Berechnungsschritte. Die Zwischenergebnisse werden nicht
+automatisch angezeigt, stehen aber für eine optionale Detailansicht
+zur Verfügung und erhöhen die Nachvollziehbarkeit der Empfehlung.
