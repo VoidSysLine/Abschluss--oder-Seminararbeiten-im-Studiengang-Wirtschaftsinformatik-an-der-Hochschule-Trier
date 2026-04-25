@@ -1,0 +1,128 @@
+\section{Systemarchitektur des Prototypen}
+\label{sec:systemarchitektur}
+
+Das beschriebene Entscheidungsmodell wird als softwaregestützter
+Prototyp umgesetzt. Ziel ist ein Werkzeug, das das Modell für
+Entscheidungsträger in Organisationen interaktiv nutzbar macht.
+Der Prototyp setzt das Modell methodisch vollständig um und folgt
+den in Abschnitt~\ref{sec:abgrenzung} formulierten Abgrenzungen
+hinsichtlich Umfang und Ausprägung.
+
+\subsection*{Technologische Grundlage}
+
+Technologische Grundlage ist das Python-Framework
+Streamlit.\footnote{Vgl.~\cite{streamlit_docs}.} Streamlit ist ein
+Open-Source-Framework für datenzentrierte Webanwendungen in reinem
+Python und hat sich für prototypische Umsetzungen wissenschaftlicher
+Modelle etabliert. Die Wahl begründet sich aus drei Punkten:
+Erstens bleibt die Entwicklung durchgängig in Python, was eine
+einheitliche Codebasis für Berechnungslogik und Oberfläche erlaubt.
+Zweitens liefert Streamlit ein konsistentes Layout, ohne dass
+HTML, CSS oder JavaScript geschrieben werden muss. Drittens lässt
+sich die Anwendung mit wenigen Befehlen starten, was die
+Nachvollziehbarkeit der Ergebnisse durch weitere Anwender
+erleichtert.
+
+\subsection*{Architekturansatz}
+
+Die Architektur folgt einer dreischichtigen Gliederung, die
+Benutzerinteraktion, Berechnungslogik und Modellkonfiguration
+klar
+trennt.\footnote{Vgl.~\cite[Kap.~1]{richards2015software}.} Die
+Trennung erleichtert die Nachvollziehbarkeit der Implementierung
+und erlaubt die Anpassung einzelner Schichten, ohne andere
+Komponenten zu berühren.
+
+Die \textit{Präsentationsschicht} umfasst die Benutzeroberfläche:
+Sie nimmt die Nutzereingaben entgegen und stellt die Auswertung
+aufbereitet dar. Die \textit{Berechnungsschicht} implementiert
+das in Abschnitt~\ref{sec:topsis-algorithmus} dargestellte
+TOPSIS-Verfahren und verarbeitet die Eingabedaten zu einem
+Bewertungsergebnis. Die \textit{Konfigurationsschicht} kapselt die
+Modellbewertungsmatrix (vgl.~Tabelle~\ref{tab:modellbewertung})
+sowie die Kriterienstruktur und ihre Zuordnung zu den drei
+Dimensionen. Modellannahmen lassen sich hier anpassen, ohne in die
+Berechnungslogik einzugreifen.
+
+Abbildung~\ref{fig:architektur} zeigt die Gliederung und den
+Datenfluss zwischen den Schichten.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    font=\small,
+    node distance=1.8cm and 3.5cm,
+    layer/.style={
+        rectangle, rounded corners=6pt,
+        draw=black!70, thick,
+        minimum width=8.5cm, minimum height=2.2cm,
+        align=center,
+        drop shadow={opacity=0.15, shadow xshift=1pt, shadow yshift=-1pt}
+    },
+    ui/.style={layer, fill=blue!8, draw=blue!60},
+    logic/.style={layer, fill=orange!8, draw=orange!70},
+    config/.style={layer, fill=green!8, draw=green!60!black},
+    title/.style={font=\bfseries},
+    desc/.style={font=\footnotesize\itshape, text=black!70},
+    flow/.style={-Stealth, thick, black!75},
+    flowlabel/.style={font=\footnotesize, fill=white, inner sep=2pt}
+]
+
+\node[ui] (ui) {%
+    {\bfseries Präsentationsschicht}\\[3pt]
+    {\footnotesize Eingabefelder $\cdot$ Ergebnisdarstellung}\\
+    {\footnotesize\itshape\color{black!60} app.py}
+};
+
+\node[logic, below=of ui] (logic) {%
+    {\bfseries Berechnungsschicht}\\[3pt]
+    {\footnotesize TOPSIS-Algorithmus $\cdot$ Normalisierung $\cdot$ Scoring}\\
+    {\footnotesize\itshape\color{black!60} topsis.py}
+};
+
+\node[config, below=of logic] (config) {%
+    {\bfseries Konfigurationsschicht}\\[3pt]
+    {\footnotesize Modellbewertungsmatrix $\cdot$ Kriterienstruktur}\\
+    {\footnotesize\itshape\color{black!60} config.py}
+};
+
+\draw[flow]
+    ([xshift=-1.5cm]ui.south) --
+    node[flowlabel, left=2pt]{Eingaben}
+    ([xshift=-1.5cm]logic.north);
+
+\draw[flow]
+    ([xshift=1.5cm]logic.north) --
+    node[flowlabel, right=2pt]{Scores}
+    ([xshift=1.5cm]ui.south);
+
+\draw[flow]
+    (config.north) --
+    node[flowlabel]{Matrix, Struktur}
+    (logic.south);
+
+\end{tikzpicture}
+\caption{Dreischichtige Architektur des Prototyps mit Datenfluss
+zwischen den Schichten}
+\label{fig:architektur}
+\end{figure}
+
+\subsection*{Datenfluss}
+
+Eine Auswertung läuft in drei Phasen ab. In der \textit{Eingabephase}
+erfasst die Präsentationsschicht Dimensionsgewichtung und
+Anforderungsbewertung des Nutzers
+(vgl.~Abschnitte~\ref{sec:dimensionsgewichtung}
+und~\ref{sec:anforderungsbewertung}). In der
+\textit{Verarbeitungsphase} kombiniert die Berechnungsschicht die
+Eingaben mit der Modellbewertungsmatrix aus der Konfigurationsschicht
+und führt die sechs TOPSIS-Schritte aus. In der \textit{Ausgabephase}
+übergibt die Berechnungsschicht die Scores an die
+Präsentationsschicht, die sie sowohl textuell als Empfehlung als
+auch visuell als Vergleichsdiagramm darstellt.
+
+Die Auswertung erfolgt erst nach expliziter Absendung des Formulars.
+So wird eine bewusste Eingabe aller Werte gefördert, bevor ein
+Ergebnis erzeugt wird. Anpassungen einzelner Parameter und eine
+erneute Auswertung sind jederzeit möglich, was auch explorative
+Szenarienvergleiche unterstützt.

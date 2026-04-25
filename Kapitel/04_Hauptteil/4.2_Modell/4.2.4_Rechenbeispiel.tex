@@ -1,0 +1,54 @@
+\subsection{Vereinfachtes Rechenbeispiel}
+\label{sec:rechenbeispiel}
+
+Zur Veranschaulichung wird das TOPSIS-Verfahren an einem
+vereinfachten Zahlenbeispiel mit nur drei Kriterien durchgerechnet
+-- je einem pro Dimension: Skalierbarkeit (T), Gesamtkosten (W)
+und Compliance (O). Die Dimensionsgewichtung entspricht der
+Standardverteilung von jeweils einem Drittel. Da pro Dimension
+nur ein Kriterium vorliegt, entsprechen die Kriteriengewichte
+direkt den Dimensionsgewichten: $w_j = 1/3$. Die Nutzer-Wichtigkeiten
+$a_j$ haben in diesem reduzierten Beispiel keinen differenzierenden
+Effekt, da die Summe im Nenner der Gewichtsformel jeweils nur aus
+einem Wert besteht. Die Modellbewertungen~$b_{ij}$ sind
+Tabelle~\ref{tab:modellbewertung} entnommen.
+
+Tabelle~\ref{tab:rechenbeispiel-schritte} fasst die
+Zwischenergebnisse der Schritte zusammen.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Zwischenergebnisse des vereinfachten Rechenbeispiels}
+\label{tab:rechenbeispiel-schritte}
+\renewcommand{\arraystretch}{1.4}
+
+\begin{tabularx}{\textwidth}{l X X X}
+\specialrule{1.5pt}{0pt}{0pt}
+\rowcolor{headerblue}
+\textbf{\color{white} Schritt} &
+\textbf{\color{white} On-Premises} &
+\textbf{\color{white} Cloud} &
+\textbf{\color{white} Hybrid} \\
+\specialrule{1pt}{0pt}{0pt}
+
+\rowcolor{white}
+$x_{ij}$ (Skal., TCO, Compl.) & $2$; $4$; $5$ & $5$; $2$; $2$ & $4$; $3$; $4$ \\
+\rowcolor{rowgray}
+$r_{ij}$ (normalisiert)       & $0{,}298$; $0{,}743$; $0{,}745$ & $0{,}745$; $0{,}371$; $0{,}298$ & $0{,}596$; $0{,}557$; $0{,}596$ \\
+\rowcolor{white}
+$v_{ij}$ (gewichtet, $w_j{=}1/3$) & $0{,}099$; $0{,}248$; $0{,}249$ & $0{,}249$; $0{,}124$; $0{,}099$ & $0{,}199$; $0{,}186$; $0{,}199$ \\
+\rowcolor{rowgray}
+$D_i^{*}$ / $D_i^{-}$          & $0{,}149$ / $0{,}194$ & $0{,}194$ / $0{,}149$ & $0{,}094$ / $0{,}154$ \\
+\rowcolor{white}
+$C_i^{*}$                      & $0{,}565$ & $0{,}435$ & $0{,}621$ \\
+\specialrule{1.5pt}{0pt}{0pt}
+\end{tabularx}
+\end{table}
+
+Die hybride Bereitstellung erhält mit $C_3^{*} = 0{,}621$ den
+höchsten Score und wird als Empfehlung ausgegeben. On-Premises
+folgt mit $C_1^{*} = 0{,}565$. Cloud fällt mit $C_2^{*} = 0{,}435$
+zurück, weil die hohen Modellbewertungen für Gesamtkosten und
+Compliance nicht mit den Stärken dieser Bereitstellungsform
+übereinstimmen.

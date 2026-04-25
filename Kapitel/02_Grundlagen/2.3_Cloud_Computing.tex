@@ -1,0 +1,57 @@
+\section{Cloud Computing: Deployment- und Service-Modelle}
+\label{sec:cloud}
+
+Wie in Abschnitt~\ref{sec:onprem} dargestellt, erfordert der On-Premises-Betrieb
+erhebliche Eigenverantwortung und Investitionen. Cloud Computing stellt
+hierzu ein alternatives Bereitstellungsmodell dar, bei dem IT-Ressourcen
+bedarfsgesteuert über Netzwerke bezogen werden. Das NIST definiert Cloud
+Computing als ein Modell, das sich durch fünf wesentliche Eigenschaften
+auszeichnet: Selbstbedienung nach Bedarf (On-demand Self-service),
+breitbandiger Netzwerkzugang (Broad Network Access), Ressourcenbündelung
+(Resource Pooling), schnelle Elastizität (Rapid Elasticity) sowie nutzungsbasierte
+Abrechnung (Measured Service).\footnote{Vgl.~\cite[S.~2]{mell_nist_2011}.}
+Diese Eigenschaften grenzen Cloud Computing konzeptionell von
+konventionellen Hosting- oder Outsourcing-Ansätzen ab, da sie eine
+dynamische, skalierbare und weitgehend automatisierte
+Ressourcenbereitstellung ermöglichen.\footnote{Vgl.~\cite[Kap.~1.2]{Baun_cloud_2011}.}
+
+Das NIST unterscheidet drei Service-Modelle, die den Grad der
+Verantwortungsteilung zwischen Anbieter und Nutzer
+bestimmen.\footnote{Vgl.~\cite[S.~2\,f.]{mell_nist_2011}.}
+Bei \textit{Infrastructure as a Service} (IaaS) stellt der Anbieter
+grundlegende Rechenkapazitäten, Speicher und Netzwerke bereit. Der Nutzer
+hat Kontrolle über Betriebssysteme, Speicher und Anwendungen, nicht jedoch
+über die darunterliegende physische Infrastruktur. Bei \textit{Platform as a
+Service} (PaaS) wird zusätzlich eine Entwicklungs- und Laufzeitumgebung
+bereitgestellt, auf der der Nutzer eigene Anwendungen deployen kann, ohne
+die darunterliegende Infrastruktur verwalten zu müssen. \textit{Software as
+a Service} (SaaS) schließlich stellt fertige Anwendungen bereit, die über
+einen Webbrowser oder eine Programmierschnittstelle genutzt werden. Der
+Nutzer hat hierbei keinen Einfluss auf die darunterliegende Infrastruktur
+oder Plattform. Die drei Modelle lassen sich somit als aufeinander
+aufbauende Abstraktionsebenen verstehen, bei denen mit steigendem
+Abstraktionsgrad die Kontrolle des Nutzers abnimmt und die
+Verantwortung des Anbieters
+zunimmt.\footnote{Vgl.~\cite[Kap.~3.3--3.5]{Baun_cloud_2011}.}
+
+Neben den Service-Modellen definiert das NIST vier Deployment-Modelle, die
+beschreiben, für welchen Nutzerkreis eine Cloud-Infrastruktur bereitgestellt
+wird.\footnote{Vgl.~\cite[S.~3]{mell_nist_2011}.} Eine \textit{Private
+Cloud} wird exklusiv für eine einzelne Organisation betrieben und kann sich
+sowohl in eigenen als auch in externen Räumlichkeiten befinden. Eine
+\textit{Public Cloud} steht der allgemeinen Öffentlichkeit zur Verfügung
+und wird auf den Standorten des Cloud-Anbieters betrieben. Die
+\textit{Community Cloud} wird von mehreren Organisationen mit
+gemeinsamen Anforderungen -- etwa hinsichtlich Sicherheit, Compliance
+oder Branchenzugehörigkeit -- gemeinschaftlich genutzt. Die
+\textit{Hybrid Cloud} schließlich kombiniert zwei oder mehr der
+genannten Deployment-Modelle, die über standardisierte oder proprietäre
+Technologien miteinander verbunden sind und den Austausch von Daten und
+Anwendungen
+ermöglichen.\footnote{Vgl.~\cite[S.~3]{mell_nist_2011}.}
+
+Für die vorliegende Arbeit sind insbesondere die Modelle Private Cloud,
+Public Cloud und Hybrid Cloud relevant, da sie die praxistypischen
+Alternativen zum vollständigen On-Premises-Betrieb darstellen. Die Hybrid
+Cloud wird aufgrund ihrer besonderen Bedeutung als Brücke zwischen
+Eigenbetrieb und Cloud-Nutzung in Abschnitt~\ref{sec:hybrid} gesondert betrachtet.

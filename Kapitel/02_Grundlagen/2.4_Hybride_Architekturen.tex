@@ -1,0 +1,37 @@
+\section[Hybride Architekturen]{Hybride Architekturen: Konzept und Abgrenzung}
+\label{sec:hybrid}
+
+Die in den vorangegangenen Abschnitten beschriebenen Bereitstellungsformen
+On-Premises und Cloud Computing stellen in der Praxis nicht zwangsläufig
+sich ausschließende Alternativen dar. Viele Organisationen kombinieren
+beide Ansätze und betreiben einen Teil ihrer IT-Infrastruktur im
+Eigenbetrieb, während andere Komponenten über Cloud-Dienste bezogen werden.
+Diese Kombination wird als hybride Architektur
+bezeichnet.\footnote{Vgl.~\cite[S.~3]{mell_nist_2011}.}
+
+Der praktische Nutzen hybrider Architekturen ergibt sich aus der
+Möglichkeit, die Stärken beider Modelle gezielt zu verbinden. So können
+Organisationen sicherheitskritische oder latenzempfindliche Anwendungen
+weiterhin lokal betreiben, während weniger sensible oder stark
+schwankende Workloads in die Cloud verlagert werden. Baun et al.
+beschreiben diesen Ansatz als eine flexible Architektur, die es
+ermöglicht, Lastspitzen über externe Cloud-Ressourcen abzufangen, ohne
+die gesamte Infrastruktur dauerhaft vorhalten zu
+müssen.\footnote{Vgl.~\cite[Kap.~3.1]{Baun_cloud_2011}.}
+
+Hosseini Shirvani et al. zeigen in einer Fallstudie, dass eine hybride
+Bereitstellung insbesondere dann wirtschaftlich vorteilhaft ist, wenn
+eine Organisation bei vorhersehbarem Grundbedarf ein eigenes Rechenzentrum
+betreibt und nur bei kurzfristigen Bedarfsspitzen auf Cloud-Ressourcen
+zurückgreift. Die Autoren kommen zu dem Ergebnis, dass für die untersuchte
+Organisation der Aufbau einer eigenen Infrastruktur in Kombination mit
+einer bedarfsgesteuerten Cloud-Nutzung die wirtschaftlich nachhaltigste
+Lösung darstellte.\footnote{Vgl.~\cite[S.~617\,ff.]{HosseiniShirvani_a_2022}.}
+
+Von hybriden Architekturen abzugrenzen ist der Begriff Multi-Cloud, der
+die parallele Nutzung mehrerer Cloud-Anbieter bezeichnet, ohne dass
+notwendigerweise eine lokale Infrastrukturkomponente eingebunden ist.
+Während Multi-Cloud primär auf die Vermeidung von Anbieterabhängigkeit
+abzielt, verbindet die hybride Architektur gezielt lokale und externe
+Ressourcen zu einem integrierten
+Gesamtsystem.\footnote{Vgl.~\cite[Kap.~3.1]{Baun_cloud_2011}.}

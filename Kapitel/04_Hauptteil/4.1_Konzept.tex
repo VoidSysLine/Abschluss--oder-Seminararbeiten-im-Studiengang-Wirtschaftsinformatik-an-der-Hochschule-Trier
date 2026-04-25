@@ -1,0 +1,190 @@
+\section{Konzept: Kriterienkatalog und Bewertungsdimensionen}
+\label{sec:konzept}
+
+Aufbauend auf den Grundlagen aus Kapitel~\ref{chap:grundlagen} und
+der in Abschnitt~\ref{sec:modelle} festgestellten Forschungslücke
+wird in diesem Kapitel ein anforderungsbasiertes Entscheidungsmodell
+entwickelt. Es führt technische, wirtschaftliche und organisatorische
+Kriterien in einem gemeinsamen Bewertungsrahmen zusammen. Den Kern
+bildet ein Kriterienkatalog mit literaturgestützten und
+praxismotivierten Kriterien, gegliedert in drei Dimensionen.
+
+\paragraph{Dimension 1: Technische Anforderungen.}
+Die technische Dimension erfasst Kriterien, die Leistungsfähigkeit,
+Verfügbarkeit und Zukunftsfähigkeit der IT-Infrastruktur betreffen.
+
+Die \textit{Skalierbarkeit} beschreibt, wie eine Infrastruktur ihre
+Kapazität an veränderte Bedarfe anpassen kann. Die drei
+Bereitstellungsformen unterscheiden sich hier
+grundlegend.\footnote{Vgl.~\cite[S.~2]{mell_nist_2011}.}
+
+Die \textit{Verfügbarkeit} bezeichnet den Grad unterbrechungsfreier
+Nutzbarkeit eines Systems. Bei geschäftskritischen Anwendungen sind
+Service Level Agreements mit zugesicherten Verfügbarkeitswerten ein
+eigenständiges
+Entscheidungskriterium.\footnote{Vgl.~\cite[Kap.~5.1]{Baun_cloud_2011}.}
+
+Die \textit{Latenz} ist die Verzögerung bei der Datenübertragung
+zwischen Nutzer und Infrastruktur. In Anwendungen mit
+Echtzeitanforderungen -- etwa industrieller Prozesssteuerung,
+medizinischen Überwachungssystemen oder Transaktionssystemen mit
+engen Antwortzeiten -- kann eine lokale Datenverarbeitung
+erforderlich werden, die sich nur durch On-Premises- oder
+Edge-Architekturen zuverlässig gewährleisten lässt. Dieses
+Kriterium wird in der betrachteten Literatur nicht systematisch
+behandelt, beeinflusst aber die Machbarkeit einzelner
+Bereitstellungsformen maßgeblich.
+
+Die \textit{Integrationsfähigkeit} beschreibt, wie aufwandsarm sich
+eine Bereitstellungsform in die bestehende IT-Landschaft einbinden
+lässt. Relevant sind hier die Anbindung an Legacy-Systeme und die
+Kompatibilität mit Schnittstellen und
+Datenformaten.\footnote{Vgl.~\cite[S.~2001]{Fisher_cloud_2018}.}
+
+Die \textit{technologische Zukunftsfähigkeit} bewertet, inwieweit
+eine Bereitstellungsform langfristig weiterentwickelt und
+unterstützt wird. Besonders bei Investitionsentscheidungen mit
+Planungshorizonten von fünf bis zehn Jahren ist dieser Aspekt
+relevant. In der betrachteten Literatur wird er nur am Rande
+behandelt, betrifft jedoch die strategische Stabilität einer
+Infrastrukturentscheidung.
+
+Der \textit{Migrationsaufwand} erfasst den technischen und
+organisatorischen Aufwand für den Wechsel zur gewählten
+Bereitstellungsform. Hosseini Shirvani et al. behandeln die
+Migration als zentralen Bestandteil der Entscheidungsfindung und
+verweisen darauf, dass funktionale und nicht-funktionale
+Anforderungen der Geschäftsprozesse vorab systematisch erfasst
+werden
+müssen.\footnote{Vgl.~\cite[S.~606\,f.]{HosseiniShirvani_a_2022}.}
+
+\paragraph{Dimension 2: Wirtschaftliche Anforderungen.}
+Die wirtschaftliche Dimension umfasst Kriterien zur Kostenstruktur
+und finanziellen Planbarkeit.
+
+Die \textit{Gesamtkosten (Total Cost of Ownership)} erfassen alle
+direkten und indirekten Kosten über einen definierten
+Betrachtungszeitraum. Die Kostenverhältnisse zwischen Cloud und
+On-Premises können sich im Zeitverlauf erheblich
+verschieben.\footnote{Vgl.~\cite[S.~1996\,f.]{Fisher_cloud_2018}.}
+
+Die \textit{Kostenvorhersehbarkeit} unterscheidet zwischen dem
+investitionsbasierten Modell (CapEx) des On-Premises-Betriebs und
+dem nutzungsabhängigen Modell (OpEx) der Cloud
+(vgl.~Abschnitt~\ref{sec:vergleich}). In Organisationen mit engem
+Budget oder schwankenden Anforderungen gewinnt die Planungssicherheit
+der Kosten an Gewicht.
+
+Das \textit{Vendor-Lock-in-Risiko} bezieht sich auf die Abhängigkeit
+von einem einzelnen Anbieter und die damit verbundenen
+Wechselkosten. Eine enge Bindung an proprietäre Cloud-Plattformen
+kann die strategische Handlungsfreiheit
+einschränken.\footnote{Vgl.~\cite[S.~2001]{Fisher_cloud_2018}.}
+
+Die \textit{Skalierungskosten} erfassen den finanziellen Aufwand
+bei einer Kapazitätserweiterung. Cloud-Architekturen erlauben eine
+feingranulare, nutzungsabhängige Skalierung, während der
+On-Premises-Betrieb Investitionen mit längerfristiger Bindung
+erfordert.\footnote{Vgl.~\cite[S.~2]{mell_nist_2011}.}
+
+\paragraph{Dimension 3: Organisatorische Anforderungen.}
+Die organisatorische Dimension adressiert Faktoren, die in
+bestehenden Entscheidungsmodellen unzureichend berücksichtigt
+werden (vgl.~Abschnitt~\ref{sec:modelle}). Sie werden aus
+praxisbezogenen Erwägungen ergänzt, weil sie die Machbarkeit
+einzelner Bereitstellungsformen maßgeblich beeinflussen, in der
+betrachteten Literatur aber nicht systematisch behandelt werden.
+
+Die \textit{Verfügbarkeit von Fachpersonal} fragt, ob eine
+Organisation über die personellen Kompetenzen verfügt, die für
+den Betrieb der jeweiligen Infrastruktur notwendig sind. Der
+On-Premises-Betrieb setzt qualifiziertes IT-Fachpersonal in
+kontinuierlicher Verfügbarkeit
+voraus (vgl.~Abschnitt~\ref{sec:onprem}).\footnote{Vgl.~\cite[S.~2002]{Fisher_cloud_2018}.}
+In Branchen mit Fachkräftemangel kann dieses Kriterium die
+Machbarkeit eines Eigenbetriebs grundsätzlich in Frage stellen.
+
+Die \textit{Veränderungsbereitschaft} erfasst, wie weit eine
+Organisation etablierte Prozesse und Strukturen im Zuge einer
+Infrastrukturentscheidung anpassen kann und will. Eine
+Cloud-Migration erfordert neben technischen Anpassungen häufig
+auch organisatorische Veränderungen, deren Umsetzbarkeit von der
+jeweiligen Organisationskultur abhängt.
+
+Die \textit{Compliance-Anforderungen} beziehen sich auf die
+regulatorischen Rahmenbedingungen. Die Nutzung von Cloud-Diensten
+birgt besonders bei grenzüberschreitender Datenverarbeitung
+erhebliche Compliance-Risiken.\footnote{Vgl.~\cite{Issaoui_exploring_2023}.}
+
+Die \textit{Datensouveränität} fragt, in welchem Umfang eine
+Organisation die vollständige Kontrolle über Speicherort und
+Verarbeitung ihrer Daten behalten muss. Das Kriterium ist eng mit
+den Compliance-Anforderungen verknüpft, geht aber über die rein
+regulatorische Perspektive hinaus und umfasst auch strategische
+Aspekte der Datenhoheit wie die Unabhängigkeit von ausländischen
+Rechtsordnungen oder die Handlungsfreiheit bei einem
+Anbieterwechsel.
+
+Die \textit{Organisationsgröße und der IT-Reifegrad} erfassen, ob
+eine Organisation über bestehende IT-Infrastruktur, etablierte
+Betriebsprozesse und eine eigene IT-Abteilung verfügt. Das
+beeinflusst die Machbarkeit aller drei Bereitstellungsformen
+grundlegend: Ein Startup ohne IT-Abteilung kann auf Cloud-Dienste
+angewiesen sein, während ein Krankenhaus mit gewachsener
+On-Premises-Landschaft über andere Voraussetzungen und
+Handlungsoptionen verfügt.
+
+Einige der genannten Kriterien weisen inhaltliche Überschneidungen
+auf, die hier offen benannt werden sollen. \textit{Compliance} und
+\textit{Datensouveränität} sind konzeptionell eng verwandt, werden
+aber getrennt geführt: Compliance bezeichnet die regulatorisch
+erzwungene Einhaltung externer Vorgaben, Datensouveränität die
+strategische Entscheidung zur Datenhoheit. Auch \textit{Gesamtkosten}
+und \textit{Skalierungskosten} sind nicht vollständig disjunkt, da
+Skalierungskosten langfristig in die Gesamtkosten einfließen. Sie
+werden dennoch separat geführt, weil sie bei nutzungsabhängigen
+Modellen nicht-lineare Effekte zeigen, die eine
+TCO-Gesamtzahl nicht abbildet. Die Auswirkungen dieser
+Überschneidungen auf die Robustheit der Bewertung werden in
+Kapitel~\ref{chap:evaluation} im Rahmen der Sensitivitätsanalyse
+diskutiert.
+
+Der Kriterienkatalog umfasst damit insgesamt 15~Kriterien in drei
+Dimensionen. Tabelle~\ref{tab:kriterien} gibt einen Überblick.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Kriterienkatalog des Entscheidungsmodells}
+\label{tab:kriterien}
+\renewcommand{\arraystretch}{1.4}
+
+\begin{tabularx}{\textwidth}{l X l}
+\specialrule{1.5pt}{0pt}{0pt}
+\rowcolor{headerblue}
+\textbf{\color{white} Dimension} & \textbf{\color{white} Kriterium} & \textbf{\color{white} Herkunft} \\
+\specialrule{1pt}{0pt}{0pt}
+
+\rowcolor{white} \textbf{Technisch} & Skalierbarkeit & Literatur \\
+\rowcolor{rowgray} & Verfügbarkeit & Literatur \\
+\rowcolor{white} & Latenz & Praxis \\
+\rowcolor{rowgray} & Integrationsfähigkeit & Literatur \\
+\rowcolor{white} & Technologische Zukunftsfähigkeit & Praxis \\
+\rowcolor{rowgray} & Migrationsaufwand & Literatur \\ \midrule
+
+\rowcolor{white} \textbf{Wirtschaftlich} & Gesamtkosten (TCO) & Literatur \\
+\rowcolor{rowgray} & Kostenvorhersehbarkeit & Literatur \\
+\rowcolor{white} & Vendor-Lock-in-Risiko & Literatur \\
+\rowcolor{rowgray} & Skalierungskosten & Literatur \\ \midrule
+
+\rowcolor{white} \textbf{Organisatorisch} & Verfügbarkeit von Fachpersonal & Praxis \\
+\rowcolor{rowgray} & Veränderungsbereitschaft & Praxis \\
+\rowcolor{white} & Compliance-Anforderungen & Literatur \\
+\rowcolor{rowgray} & Datensouveränität & Literatur \\
+\rowcolor{white} & Organisationsgröße / IT-Reifegrad & Praxis \\
+\specialrule{1.5pt}{0pt}{0pt}
+\end{tabularx}
+\end{table}
+
+Die Gewichtung dieser Kriterien und das Verfahren zur Aggregation
+der Bewertungen beschreibt der folgende Abschnitt~\ref{sec:modell}.
